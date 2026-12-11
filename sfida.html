@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Silverbow – Challenge</title><meta name="theme-color" content="#0E1B2A"><meta name="robots" content="noindex"><meta property="og:title" content="Silverbow – Challenge / Sfida"><meta property="og:description" content="Beat my score in the same wind. / Batti il mio punteggio con lo stesso vento."><meta property="og:image" content="https://nixare.github.io/silverbow-site/apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css">
+<script>
+// English first, as in the game; an Italian browser shows the Italian.
+if (/^it\b/i.test(navigator.language || "en")) { document.documentElement.classList.add("it"); document.documentElement.lang = "it"; }
+</script>
+<style>
+.challenge{text-align:center}
+.challenge .kicker{color:#9a4f0c}
+.challenge .who{font:700 clamp(26px,7vw,38px)/1.15 var(--display);color:#4b2c10;margin:6px 0 4px}
+.challenge .score{font:800 clamp(44px,14vw,72px)/1 var(--sans);color:#9a4f0c;margin:14px 0 2px}
+.challenge .unit{color:#6b5a48;margin:0 0 22px}
+.paper .accept{display:inline-block;padding:16px 34px;border-radius:14px;background:var(--gold);color:var(--gold-ink);box-shadow:0 3px 0 #9a6a10;font:800 20px var(--sans);text-decoration:none;letter-spacing:.02em}
+.paper .accept:focus-visible{outline:3px solid #4b2c10;outline-offset:3px}
+.challenge .get{margin:30px 0 10px;color:#6b5a48;font-size:15px}
+.challenge .stores{justify-content:center}
+</style>
+</head><body class="i18n">
+<header class="page-top"><div class="wrap"><a class="brand" href="index.html"><img src="img/icon.webp" alt="" width="34" height="34">Silverbow</a></div></header>
+<main class="doc">
+<article class="paper challenge">
+<p class="kicker"><span lang="en">Archery challenge</span><span lang="it">Sfida di tiro con l'arco</span></p>
+<p class="who"><span lang="en"><b class="name">A friend</b> challenges you</span><span lang="it"><b class="name">Un amico</b> ti sfida</span></p>
+<p class="score" id="score">–</p>
+<p class="unit"><span lang="en">points in the same wind. Can you beat them?</span><span lang="it">punti con lo stesso vento. Riesci a batterlo?</span></p>
+<a class="accept" id="accept" href="#"><span lang="en">Accept the challenge</span><span lang="it">Accetta la sfida</span></a>
+<p class="get"><span lang="en">No Silverbow yet? Get it free, then open this link again.</span><span lang="it">Non hai Silverbow? Scaricalo gratis, poi riapri questo link.</span></p>
+<div class="stores">
+<a class="badge" id="apple" href="https://apps.apple.com/app/id6830253870?pt=silverbow&amp;ct=challenge&amp;mt=8"><img src="img/badge_apple.svg" alt="Download on the App Store" width="150" height="50"></a>
+<a class="badge" id="play" href="https://play.google.com/store/apps/details?id=com.nixare.silverbow&amp;referrer=utm_source%3Dchallenge"><img src="img/badge_play_en.webp" alt="Get it on Google Play" width="194" height="75"></a>
+</div>
+</article>
+<script>
+// The game's link (FriendChallenge.url) carries the same query as this page's
+// (FriendChallenge.shareURL): the button hands it over unchanged.
+(function () {
+  var q = location.search.replace(/^\?/, "");
+  var params = new URLSearchParams(q);
+  var score = parseInt(params.get("p"), 10);
+  if (!(score >= 0 && score <= 60) || !params.get("s")) { document.getElementById("accept").style.display = "none"; return; }
+  document.getElementById("score").textContent = String(score);
+  var name = (params.get("n") || "").slice(0, 20).trim();
+  if (name) document.querySelectorAll(".name").forEach(function (b) { b.textContent = name; });
+  var play = document.getElementById("play").href;
+  var app = "silverbow://sfida?" + q;
+  // Android: an intent opens the game, or Google Play when it is not installed.
+  if (/android/i.test(navigator.userAgent || "")) {
+    app = "intent://sfida?" + q + "#Intent;scheme=silverbow;package=com.nixare.silverbow;S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+  }
+  document.getElementById("accept").href = app;
+})();
+</script>
+</main>
+<footer><div class="wrap"><nav aria-label="Pages / Pagine"><a href="index.html">Silverbow</a><a href="privacy.html">Privacy</a></nav><span>© 2026 Nicola Aresta</span></div></footer>
+</body></html>
